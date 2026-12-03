@@ -1188,50 +1188,97 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:22px;padding:0 
 .rg-s.s3{background:#fff1e6;color:#c4621a}
 .rg-s.sx{background:#eef1f5;color:#5b6b7f}
 
-/* tela 05 · motivos (leitura limpa, paleta da tela 01) */
-#p6 .m-bar{margin-top:10px;gap:10px}
-#p6 .m-fil{margin-top:8px;display:inline-flex;flex-wrap:wrap}
-#p6 .m-fil .m-sep{width:1px;align-self:stretch;margin:4px 4px;background:var(--line)}
-.m-xls{margin-left:auto;display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 16px;border-radius:999px;border:1px solid #c6d9f0;background:#fff;color:#1e4a8c;font:inherit;font-size:13.5px;font-weight:740;cursor:pointer}
+/* tela 05 · motivos: rola (resumo → detalhe → mapa), paleta da tela 01 */
+#p6.m-page{overflow-y:auto;overscroll-behavior:contain;padding-bottom:28px;scrollbar-width:thin}
+#p6 > .foot{position:relative !important;left:auto !important;right:auto !important;bottom:auto !important;margin-top:18px}
+#p6 [hidden]{display:none !important}
+#p6 .m-bar{margin-top:10px;gap:10px;flex-wrap:nowrap}
+#p6 .m-fil{display:inline-flex}
+#p6 .m-fil .m-sep{width:1px;align-self:stretch;margin:4px 3px;background:var(--line)}
+#p6 .m-fil button{padding:4px 9px}
+.m-xls{margin-left:auto;display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 15px;border-radius:999px;border:1px solid #c6d9f0;background:#fff;color:#1e4a8c;font:inherit;font-size:13px;font-weight:740;cursor:pointer;white-space:nowrap}
 .m-xls:hover{border-color:#336bb8;background:#f4f8fd}
 .m-xls svg{width:16px;height:16px;color:#336bb8}
-#p6 .m-reg{margin-left:0}
-#p6 .kpi{margin-top:12px;grid-template-columns:1fr 1.2fr 1.2fr .9fr}
-#p6 .kp--txt .kp-v{font-size:24px;min-height:0}
-#p6 .m2{height:356px;margin-top:14px;grid-template-columns:minmax(0,.95fr) minmax(0,1.25fr)}
-.m-pie{flex:1;min-height:0;display:grid;grid-template-columns:230px minmax(0,1fr);align-items:center;gap:18px;padding:4px 4px 0}
+#p6 .m-reg{margin-left:0;white-space:nowrap;font-size:13px}
+#p6 .kpi{margin-top:14px;grid-template-columns:1fr 1.6fr 1fr}
+#p6 .kp--txt .kp-v{font-size:26px;min-height:0}
+#p6 .m2{height:390px;margin-top:16px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.m-pie{flex:1;min-height:0;display:grid;grid-template-columns:250px minmax(0,1fr);align-items:center;gap:22px;padding:0 8px}
 .m-pie .m-empty{grid-column:1 / -1}
-.pie{width:230px;height:230px}
-.pie path{stroke:#fff;stroke-width:2;cursor:default}
+.pie{width:250px;height:250px}
+.pie path{stroke:#fff;stroke-width:2.5}
 .pie path:hover{opacity:.85}
-.pie-v{text-anchor:middle;font-size:34px;font-weight:840;fill:#1e4a8c;letter-spacing:-.03em}
-.pie-l{text-anchor:middle;font-size:11px;font-weight:650;fill:#6c7f93}
-.pie-lg{display:grid;gap:4px;min-width:0;max-height:300px;overflow:auto;scrollbar-width:thin}
-.pl{display:grid;grid-template-columns:12px minmax(0,1fr) 54px 34px;align-items:center;gap:8px;padding:5px 8px;border-radius:9px;font-size:13px}
+.pie-v{text-anchor:middle;font-size:38px;font-weight:840;fill:#1e4a8c;letter-spacing:-.03em}
+.pie-l{text-anchor:middle;font-size:12px;font-weight:650;fill:#6c7f93}
+.pie-lg{display:grid;gap:6px;min-width:0}
+.pl{display:grid;grid-template-columns:14px minmax(0,1fr) 60px;align-items:center;gap:10px;padding:6px 8px;border-radius:9px;font-size:14px}
 .pl:hover{background:#f4f8fd}
-.pl i{width:12px;height:12px;border-radius:4px}
+.pl i{width:14px;height:14px;border-radius:4px}
 .pl-n{color:#1e4a8c;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pl b{text-align:right;color:#1e4a8c;font-variant-numeric:tabular-nums}
-.pl small{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
-.m-rt{flex:1;min-height:0;overflow:auto;margin-top:8px;display:flex;flex-direction:column;gap:5px;scrollbar-width:thin}
-.rt{flex:none;display:grid;grid-template-columns:118px minmax(0,1fr) 170px;align-items:center;column-gap:12px;min-height:30px;font-size:12.5px}
-.rt.rth{min-height:0;font-size:10.5px;font-weight:760;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
-.rt-o{display:flex;align-items:center;gap:6px;color:#1e4a8c;white-space:nowrap}
+.pl b{text-align:right;color:#1e4a8c;font-size:15px;font-variant-numeric:tabular-nums}
+.m-rt{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:4px 4px 0}
+.rt{flex:none;display:grid;grid-template-columns:112px minmax(0,1fr);grid-template-rows:auto auto;column-gap:14px;row-gap:3px;align-items:center}
+.rt-o{grid-row:1 / 3;display:flex;align-items:center;gap:6px;color:#1e4a8c;white-space:nowrap}
 .rt-o img{width:20px;height:14px;border-radius:2px;box-shadow:0 0 0 1px rgba(11,31,51,.14)}
-.rt-o b{font-size:14px;font-weight:820}
+.rt-o b{font-size:16px;font-weight:820}
 .rt-o i{font-style:normal;color:var(--muted)}
-.rt-b{display:grid;gap:2px;min-width:0}
-.rt-bar{display:flex;height:12px;border-radius:5px;overflow:hidden;background:#eef3fa}
-.rt-bar i{height:100%}
-.rt-l{font-size:12px;color:var(--slate);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rt-l b{color:#1e4a8c;margin-right:3px}
-.rt-l small,.rt-t small{color:var(--muted)}
-.rt-t{color:#1e4a8c;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#p6 .m-n{margin-top:8px}
+.rt-bar{height:14px;border-radius:5px;background:#eef3fa;overflow:hidden}
+.rt-bar i{display:block;height:100%;border-radius:5px}
+.rt-n{font-size:12.5px;color:var(--slate);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rt-n b{color:#1e4a8c;margin-right:3px}
+.m-role{margin-top:14px;text-align:center;font-size:12.5px;font-weight:650;color:var(--muted)}
+.m-role b{color:#336bb8}
+.m-sec{margin-top:26px}
+.m-sec > .xh h3{font-size:22px;font-weight:820;letter-spacing:-.02em}
+.m-dp{margin-top:10px;height:560px;display:flex;flex-direction:column;padding:12px 16px}
+.m-dp .exw{flex:1;margin-top:0}
+.mdt{font-size:13px}
+.mdt td,.mdt tbody th{height:32px}
+.mdt th.tl,.mdt td.tl{text-align:left}
+.mch{display:inline-flex;align-items:center;gap:6px;max-width:100%;font-weight:600;color:#1e4a8c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mch i{flex:none;width:10px;height:10px;border-radius:3px}
+.mch small{color:var(--muted);font-weight:700}
+.m-mc{display:flex;gap:10px}
+.m-mp{margin-top:10px;height:600px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;padding:14px 16px}
+.m-mp .msvg svg{max-height:570px;transition:all .5s var(--ease)}
+.m-mp .msvg svg.zoom text{font-size:calc(20px / var(--zs,1) * 1.6)}
+.m-mp .msvg svg.zoom text.out{font-size:calc(18px / var(--zs,1) * 1.6)}
+.m-mp .msvg svg.zoom path.uf{stroke-width:calc(1.1px / var(--zs,1) * 1.5)}
+.m-mp .msvg path.uf.dim{opacity:.25}
+.m-ms{display:flex;flex-direction:column;min-width:0;overflow:auto;padding:4px 2px;scrollbar-width:thin}
+.mm-h b{display:block;font-size:20px;font-weight:820;color:#1e4a8c}
+.mm-h span{display:block;margin-top:2px;font-size:12.5px;color:var(--muted)}
+.mm-h .ufchip{margin:0 0 0 8px;vertical-align:4px}
+.mm-k{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.mm-k div{padding:10px 12px;border-radius:12px;background:linear-gradient(115deg,#1e4a8c,#336bb8);color:#fff}
+.mm-k small{display:block;font-size:10.5px;font-weight:760;letter-spacing:.08em;text-transform:uppercase;color:#f5b639}
+.mm-k b{display:block;margin-top:2px;font-size:22px;font-weight:820}
+.m-ms h4{margin-top:14px;font-size:10.5px;font-weight:780;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.mm-r{display:grid;grid-template-columns:10px minmax(0,1fr) 48px;grid-template-rows:auto 6px;column-gap:8px;row-gap:3px;align-items:center;margin-top:7px;font-size:12.5px;color:#1e4a8c;font-weight:600}
+.mm-r > i{width:10px;height:10px;border-radius:3px}
+.mm-r span:not(.mm-b){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mm-r b{text-align:right}
+.mm-b{grid-column:2 / 4;height:6px;border-radius:3px;background:#eef3fa;overflow:hidden}
+.mm-b i{display:block;height:100%}
+.mm-t{display:flex;justify-content:space-between;gap:8px;margin-top:6px;font-size:12.5px;color:#1e4a8c}
+.mm-t span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mm-o{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.mm-o span{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:999px;background:#f4f8fd;font-size:12px;color:#1e4a8c}
+.mm-o img{width:16px;height:11px;border-radius:2px}
+.mm-0{margin-top:14px;font-size:13px;color:var(--muted)}
+.mm-lg{margin-top:auto;padding-top:12px;display:flex;flex-wrap:wrap;gap:6px 12px;font-size:11px;color:var(--muted)}
+.mm-lg span{display:inline-flex;align-items:center;gap:5px}
+.mm-lg i{width:10px;height:10px;border-radius:3px}
+.mm-lg i.hc{background:repeating-linear-gradient(45deg,#eef2f7 0 3px,#c9d5e2 3px 5px)}
+.mm-lg .seq i{width:16px;border-radius:2px}
 @media screen and (max-width:899px), screen and (orientation:portrait) and (max-width:1199px){
-  #p6 .m2{height:auto} .m-pie{grid-template-columns:1fr;justify-items:center} .rt{grid-template-columns:90px minmax(0,1fr)} .rt-t{grid-column:2}
+  #p6.m-page{overflow:visible}
+  #p6 .m-bar{flex-wrap:wrap} #p6 .m2{height:auto;grid-template-columns:1fr} .m-pie{grid-template-columns:1fr;justify-items:center}
+  .m-mp{grid-template-columns:1fr;height:auto} .m-dp{height:70vh} .m-mc{flex-wrap:wrap}
 }
-#p6 [hidden]{display:none !important}
+.m-mp .msvg{overflow:hidden;border-radius:14px}
+.m-mp .msvg svg{overflow:hidden}
+.m-dp{height:480px}
 /* ============================================================
    01 · RESUMO — leitura de "outdoor": uma mensagem, 4 números, ranking dos CDs e o mapa
    Paleta Fotus (Webinar): azul #336bb8 · azul escuro #1e4a8c · amarelo #f5b639 · branco
@@ -1460,22 +1507,24 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:22px;padding:0 
     <footer class="foot"><span>Logística e Operações · Fotus Distribuidora Solar · Grupo Litoral</span><span class="qa">Verificar dados: a conferência automática encontrou divergência</span><span>Detalhe por CD · base Rastreamento</span></footer>
   </section>
 
-  <!-- 06 · MOTIVOS DE ATRASO -->
-  <section class="page anim" id="p6" role="tabpanel" aria-labelledby="tab-6" aria-hidden="true">
+  <!-- 05 · MOTIVOS DE ATRASO (rola: resumo → detalhe → mapa) -->
+  <section class="page anim m-page" id="p6" role="tabpanel" aria-labelledby="tab-6" aria-hidden="true">
     <div class="brand"><img data-logo alt="Fotus Distribuidora Solar"></div>
     <div class="eyebrow">Motivos de atraso · entregas com o prazo fechado</div>
     <h2 class="h2x" id="m-h"></h2>
-    <div class="m-bar"><div class="mseg" id="m-mes" role="group" aria-label="Mês de faturamento"></div>
+    <div class="m-bar"><div class="mseg" id="m-mes" role="group" aria-label="Mês de faturamento"></div><div class="mseg m-fil" id="m-cd" role="group" aria-label="Regional ou CD"></div>
       <button type="button" class="m-xls" id="m-xls"><svg aria-hidden="true"><use href="#i-table"/></svg>Baixar Excel</button>
-      <button type="button" class="m-reg" id="m-reg"><svg aria-hidden="true"><use href="#i-report"/></svg>Registrar motivos <kbd>R</kbd></button></div>
-    <div class="mseg m-fil" id="m-cd" role="group" aria-label="Regional ou CD"></div>
+      <button type="button" class="m-reg" id="m-reg"><svg aria-hidden="true"><use href="#i-report"/></svg>Registrar motivos</button></div>
     <div class="kpi" id="m-k" role="list" aria-label="Motivos de atraso"></div>
     <div class="m2">
-      <div class="panel"><div class="xh"><h3>Motivos <small>entregas com motivo · prazo fechado</small></h3></div><div class="m-pie" id="m-pie"></div></div>
-      <div class="panel"><div class="xh"><h3 id="m-rh">Rotas com mais atrasos</h3><div class="mseg" id="m-vis" role="group" aria-label="Visão"></div></div>
-        <div class="m-rt" id="m-rt"></div>
-        <div class="exw m-n" id="m-n" hidden></div></div>
+      <div class="panel"><div class="xh"><h3>Motivos</h3></div><div class="m-pie" id="m-pie"></div></div>
+      <div class="panel"><div class="xh"><h3>Rotas com mais atrasos</h3><div class="mseg" id="m-vis" role="group" aria-label="Origem"></div></div><div class="m-rt" id="m-rt"></div></div>
     </div>
+    <p class="m-role">Role para ver o detalhe e o mapa <b>↓</b></p>
+    <div class="m-sec"><div class="xh"><h3>Detalhe</h3><div class="mseg" id="m-dv" role="group" aria-label="Visão do detalhe"></div></div>
+      <div class="panel m-dp"><div class="exw" id="m-dt" tabindex="0" role="region" aria-label="Detalhe dos motivos. Use + para abrir"></div><div class="exw m-n" id="m-n" hidden></div></div></div>
+    <div class="m-sec"><div class="xh"><h3>Mapa dos motivos · estado de destino</h3><div class="m-mc"><div class="mseg" id="m-mm" role="group" aria-label="Cor do mapa"></div><div class="mseg" id="m-mz" role="group" aria-label="Zoom por região"></div></div></div>
+      <div class="panel m-mp"><div class="msvg" id="m-svg"></div><div class="m-ms" id="m-ms"></div></div></div>
     <p class="src" id="m-src"></p>
     <footer class="foot"><span>Logística e Operações · Fotus Distribuidora Solar · Grupo Litoral</span><span class="qa">Verificar dados: a conferência automática encontrou divergência</span><span>Motivos de atraso · registro da equipe</span></footer>
   </section>
@@ -2511,69 +2560,153 @@ function BOOT(ENT){
   const ULT = E.ultimo || null;
 
   /* ---------- tela 05: leitura limpa, como a 01 ----------
-     Gráficos só com notas de prazo FECHADO (entregues); o que está em trânsito fica no acompanhamento (Notas e situação). */
+     Gráficos só com notas de prazo FECHADO (entregues); o que está em trânsito fica em acompanhamento.
+     Rolando: detalhe em árvore (como a tela 04) e mapa do Brasil por motivo principal, com zoom por região. */
   const REGN = { 'Sul/Sudeste': ['ES', 'SP', 'SC'], 'Centro-Norte': ['MT', 'GO', 'PA'], 'Nordeste': ['BA', 'PE'] };
   const regDe = cd => Object.keys(REGN).find(r => REGN[r].indexOf(cd) >= 0) || '';
   const MCOR = ['#1e4a8c', '#f5b639', '#3d7fcb', '#e8862a', '#9ec2ea', '#f8d586', '#5c6f86', '#b5651d', '#c9d9ee'];
   const COR_OUT = '#d5dde8';
   const filOk = cd => !MT.fil || MT.fil === cd || (REGN[MT.fil] && REGN[MT.fil].indexOf(cd) >= 0);
   const filL = () => !MT.fil ? '' : (REGN[MT.fil] ? ' · ' + MT.fil : ' · CD ' + MT.fil);
-  MT.fil = null; MT.rv = 'cd';
+  MT.fil = null; MT.rv = 'cd'; MT.dv = 'reg'; MT.mz = 'BR'; MT.mm = 'mot'; MT.muf = null;
+  const openMD = new Set();
+  let COR = () => COR_OUT;
   function arco(cx, cy, r0, r1, a0, a1){
-    const p = (r, a) => [cx + r * Math.sin(a), cy - r * Math.cos(a)], g = a1 - a0 > Math.PI ? 1 : 0;
     if (a1 - a0 >= 2 * Math.PI - 1e-6) a1 = a0 + 2 * Math.PI - 1e-4;
+    const p = (r, a) => [cx + r * Math.sin(a), cy - r * Math.cos(a)], g = a1 - a0 > Math.PI ? 1 : 0;
     const A = p(r1, a0), B = p(r1, a1), C = p(r0, a1), D = p(r0, a0);
     return 'M' + A + 'A' + r1 + ',' + r1 + ' 0 ' + g + ' 1 ' + B + 'L' + C + 'A' + r0 + ',' + r0 + ' 0 ' + g + ' 0 ' + D + 'Z';
   }
+  const motPrin = ix => sortN(grp(ix, i => nomeMot(motDe(i))));
+  const chipM = (g, tot) => '<span class="mch"><i style="background:' + COR(g.k) + '"></i>' + esc(g.k) + ' <small>' + pr1(g.ix.length / tot * 100) + '</small></span>';
   function renderMot(){
     const todos = MT.mes === 'all', perL = todos ? (LAST > 0 ? mesN(0) + ' a ' + mesN(LAST) : mesN(0)) : mesN(MT.mes);
     const base = (todos ? ALL : IDX[MT.mes]).filter(i => filOk(ORD[F.cd[i]]));
     const com = base.filter(i => motDe(i)), fech = com.filter(i => F.s[i] < 2), abertas = com.filter(i => F.s[i] >= 2);
-    // cores fixas por motivo (ordem do total de notas fechadas, sem filtro) para o gráfico e as barras baterem
-    const ordem = sortN(grp(ALL.filter(i => motDe(i) && F.s[i] < 2), i => nomeMot(motDe(i)))).map(g => g.k), cor = n => { const k = ordem.indexOf(n); return k >= 0 && k < MCOR.length ? MCOR[k] : COR_OUT; };
-    const G = sortN(grp(fech, i => nomeMot(motDe(i)))), top = G[0];
+    const ordem = motPrin(ALL.filter(i => motDe(i) && F.s[i] < 2)).map(g => g.k);
+    COR = n => { const k = ordem.indexOf(n); return k >= 0 && k < MCOR.length ? MCOR[k] : COR_OUT; };
+    const G = motPrin(fech), top = G[0], T = st(fech);
     $('#m-mes').innerHTML = '<button type="button" data-mm="all" aria-pressed="' + todos + '">Todos os meses</button>' + E.meses.map((_, k) => '<button type="button" data-mm="' + k + '" aria-pressed="' + (MT.mes === k) + '">' + cap(mesN(k)) + '</button>').join('');
     $('#m-cd').innerHTML = '<button type="button" data-cd="" aria-pressed="' + !MT.fil + '">Todos</button>' + Object.keys(REGN).map(r => '<button type="button" data-cd="' + r + '" aria-pressed="' + (MT.fil === r) + '">' + r + '</button>').join('') +
       '<i class="m-sep"></i>' + ORD.map(f => '<button type="button" data-cd="' + f + '" aria-pressed="' + (MT.fil === f) + '">' + f + '</button>').join('');
-    // rotas: origem (CD ou regional) → UF de destino
-    const RT = sortN(grp(fech, i => (MT.rv === 'reg' ? regDe(ORD[F.cd[i]]) : ORD[F.cd[i]]) + '→' + E.ufs[F.uf[i]]));
-    $('#m-h').innerHTML = top ? '<em>' + esc(top.k) + '</em>: ' + pr1(top.ix.length / fech.length * 100) + ' dos atrasos com motivo' + filL()
+    $('#m-h').innerHTML = top ? '<em>' + esc(top.k) + '</em> lidera: ' + pr1(top.ix.length / fech.length * 100) + ' dos atrasos' + filL()
       : 'Motivos de atraso' + filL() + ': ' + (abertas.length ? 'nenhuma nota com motivo já entregue' : 'nenhum registro ainda');
     const kp = (l, v, k, d, s, cls) => '<div class="kp' + (cls ? ' ' + cls : '') + '" role="listitem"><span class="kp-l">' + l + '</span><div class="kp-r"><span class="kp-v" data-k="' + k + '">' + v + '</span>' + (d ? '<span class="kp-d">' + d + '</span>' : '') + '</div><span class="kp-s">' + s + '</span></div>';
-    const T = st(fech), rt0 = RT[0];
-    const tr0 = rt0 ? sortN(grp(rt0.ix, i => F.tr[i]))[0] : null, mt0 = rt0 ? sortN(grp(rt0.ix, i => nomeMot(motDe(i))))[0] : null;
     $('#m-k').innerHTML =
-      kp('Entregas com motivo', fmt(fech.length, 0), 'fech', '', perL + ' · ' + fmt(T.foE, 0) + ' com atraso · atraso médio ' + (T.foE ? dias(T.at) : '—') + ' · leadtime ' + (T.ent ? dias(T.lt) : '—')) +
-      kp('Motivo nº 1', top ? esc(top.k) : '—', 'top', top ? pr1(top.ix.length / fech.length * 100) : '', top ? fmt(top.ix.length, 0) + (top.ix.length === 1 ? ' nota' : ' notas') + ' · ' + esc(sortN(grp(top.ix, i => ORD[F.cd[i]])).slice(0, 2).map(x => 'CD ' + x.k).join(' e ')) : 'aparece quando as notas com motivo forem entregues', 'kp--txt') +
-      kp('Rota com mais atrasos', rt0 ? esc(rt0.k.replace('→', ' → ')) : '—', 'rota', rt0 ? fmt(rt0.ix.length, 0) : '', rt0 ? esc(mt0.k) + ' · ' + esc(limpaT(E.transp[tr0.k])) : 'origem → UF de destino', 'kp--txt') +
-      kp('Em acompanhamento', fmt(abertas.length, 0), 'ab', '', 'notas com motivo ainda em trânsito · fora dos gráficos até a entrega');
-    // pizza (rosca) dos motivos
-    const tot = fech.length, R0 = 74, R1 = 118, C = 124; let a = 0;
-    const fatias = G.slice(0, 8).concat(G.length > 8 ? [{ k: 'Outros', ix: [].concat.apply([], G.slice(8).map(g => g.ix)) }] : []);
-    $('#m-pie').innerHTML = !tot ? '<div class="m-empty">' + ico('i-inbox') + '<b>Sem entregas com motivo' + filL() + ' · ' + perL + '.</b><span>Os gráficos mostram só notas com o prazo fechado (entregues). ' + (abertas.length ? fmt(abertas.length, 0) + ' notas com motivo ainda estão em trânsito.' : 'Registre os motivos em <b>Registrar motivos</b>.') + '</span></div>' :
-      '<svg viewBox="0 0 248 248" class="pie" role="img" aria-label="Motivos de atraso">' + fatias.map(g => { const a0 = a, a1 = a + g.ix.length / tot * 2 * Math.PI; a = a1;
-        return '<path d="' + arco(C, C, R0, R1, a0, a1) + '" fill="' + (g.k === 'Outros' ? COR_OUT : cor(g.k)) + '"' + tip(esc(g.k), fmt(g.ix.length, 0) + ' notas · ' + pr1(g.ix.length / tot * 100), 'atraso médio ' + (st(g.ix).foE ? dias(st(g.ix).at) : '—')) + '/>'; }).join('') +
-      '<text x="124" y="118" class="pie-v">' + fmt(tot, 0) + '</text><text x="124" y="142" class="pie-l">entregas com motivo</text></svg>' +
-      '<div class="pie-lg">' + fatias.map(g => '<div class="pl"' + tip(esc(g.k), 'CDs: ' + sortN(grp(g.ix, i => ORD[F.cd[i]])).slice(0, 4).map(x => x.k + ' ' + x.ix.length).join(' · '), 'Transportadoras: ' + sortN(grp(g.ix, i => F.tr[i])).slice(0, 3).map(x => limpaT(E.transp[x.k]) + ' ' + x.ix.length).join(' · ')) + '><i style="background:' + (g.k === 'Outros' ? COR_OUT : cor(g.k)) + '"></i><span class="pl-n">' + esc(g.k) + '</span><b>' + pr1(g.ix.length / tot * 100) + '</b><small>' + fmt(g.ix.length, 0) + '</small></div>').join('') + '</div>';
-    // barras: rotas com o motivo principal e a transportadora principal
-    $('#m-vis').innerHTML = [['cd', 'CD → UF'], ['reg', 'Regional → UF'], ['nf', 'Notas e situação']].map(v => '<button type="button" data-v="' + v[0] + '" aria-pressed="' + (MT.rv === v[0]) + '">' + v[1] + '</button>').join('');
-    $('#m-rt').hidden = MT.rv === 'nf'; $('#m-n').hidden = MT.rv !== 'nf';
-    $('#m-rh').textContent = MT.rv === 'nf' ? 'Notas com motivo e situação hoje' : 'Rotas com mais atrasos · origem → UF de destino';
-    if (MT.rv === 'nf') notasMot(todos);
-    else {
-      const mx = RT.length ? RT[0].ix.length : 1;
-      $('#m-rt').innerHTML = !RT.length ? '<div class="m-empty sm"><span>As rotas aparecem quando houver entregas com motivo.</span></div>' :
-        '<div class="rt rth"><span>Rota</span><span>Notas · motivo principal</span><span>Transportadora</span></div>' +
-        RT.slice(0, 9).map(r => { const [o, uf] = r.k.split('→'), mg = sortN(grp(r.ix, i => nomeMot(motDe(i)))), tg = sortN(grp(r.ix, i => F.tr[i])), m0 = mg[0];
-          return '<div class="rt"' + tip(o + ' → ' + (UFN[uf] || uf), mg.slice(0, 4).map(g => esc(g.k) + ': ' + g.ix.length).join('<br>'), tg.slice(0, 3).map(t => limpaT(E.transp[t.k]) + ' ' + t.ix.length).join(' · ')) + '>' +
-            '<span class="rt-o">' + (MT.rv === 'cd' ? flag(o, 20, 14) : '') + '<b>' + esc(MT.rv === 'cd' ? o : o.replace('Centro-Norte', 'C-Norte').replace('Sul/Sudeste', 'S/SE')) + '</b><i>→</i><b>' + uf + '</b></span>' +
-            '<span class="rt-b"><span class="rt-bar">' + mg.map(g => '<i style="width:' + (g.ix.length / mx * 100).toFixed(1) + '%;background:' + cor(g.k) + '"></i>').join('') + '</span><span class="rt-l"><b>' + fmt(r.ix.length, 0) + '</b> ' + esc(m0.k) + (mg.length > 1 ? ' <small>+' + (mg.length - 1) + '</small>' : '') + '</span></span>' +
-            '<span class="rt-t">' + esc(limpaT(E.transp[tg[0].k])) + (tg.length > 1 ? ' <small>+' + (tg.length - 1) + '</small>' : '') + '</span></div>'; }).join('') +
-        (RT.length > 9 ? '<p class="m-more">+ ' + (RT.length - 9) + ' rotas com menos notas · todas no Excel</p>' : '');
-    }
-    $('#m-src').textContent = 'Gráficos: só notas com o prazo fechado (entregues), pelo último motivo registrado de cada nota; mês = faturamento. Em trânsito com motivo: em acompanhamento. Fonte: registros da equipe (' + (FST.modo() === 'nuvem' ? 'Supabase' : 'este navegador') + ') × Tracking do TMS, posição de ' + E.ref + '.' + (MT.erro ? ' Erro ao ler os registros: ' + MT.erro : '');
+      kp('Entregas com motivo', fmt(fech.length, 0), 'fech', '', perL + (T.foE ? ' · atraso médio ' + dias(T.at) : '')) +
+      kp('Motivo nº 1', top ? esc(top.k) : '—', 'top', top ? pr1(top.ix.length / fech.length * 100) : '', top ? fmt(top.ix.length, 0) + (top.ix.length === 1 ? ' nota' : ' notas') : 'aparece quando as notas forem entregues', 'kp--txt') +
+      kp('Em acompanhamento', fmt(abertas.length, 0), 'ab', '', 'com motivo, ainda em trânsito');
+    // rosca: 5 maiores + outros
+    const tot = fech.length, C = 124; let a = 0;
+    const fat = G.slice(0, 5).concat(G.length > 5 ? [{ k: 'Outros', ix: [].concat.apply([], G.slice(5).map(g => g.ix)) }] : []);
+    const cf = g => g.k === 'Outros' ? COR_OUT : COR(g.k);
+    $('#m-pie').innerHTML = !tot ? '<div class="m-empty">' + ico('i-inbox') + '<b>Sem entregas com motivo' + filL() + ' · ' + perL + '.</b><span>Os gráficos mostram só notas já entregues. ' + (abertas.length ? fmt(abertas.length, 0) + ' com motivo seguem em trânsito.' : 'Use <b>Registrar motivos</b>.') + '</span></div>' :
+      '<svg viewBox="0 0 248 248" class="pie" role="img" aria-label="Motivos de atraso">' + fat.map(g => { const a0 = a, a1 = a + g.ix.length / tot * 2 * Math.PI; a = a1;
+        return '<path d="' + arco(C, C, 76, 118, a0, a1) + '" fill="' + cf(g) + '"' + tip(esc(g.k), fmt(g.ix.length, 0) + ' notas · ' + pr1(g.ix.length / tot * 100)) + '/>'; }).join('') +
+      '<text x="124" y="120" class="pie-v">' + fmt(tot, 0) + '</text><text x="124" y="144" class="pie-l">entregas</text></svg>' +
+      '<div class="pie-lg">' + fat.map(g => '<div class="pl"' + tip(esc(g.k), fmt(g.ix.length, 0) + ' notas', 'CDs: ' + sortN(grp(g.ix, i => ORD[F.cd[i]])).slice(0, 4).map(x => x.k + ' ' + x.ix.length).join(' · ')) + '><i style="background:' + cf(g) + '"></i><span class="pl-n">' + esc(g.k) + '</span><b>' + pr1(g.ix.length / tot * 100) + '</b></div>').join('') + '</div>';
+    // rotas: origem → UF de destino, cor do motivo principal
+    $('#m-vis').innerHTML = [['cd', 'CD → UF'], ['reg', 'Regional → UF']].map(v => '<button type="button" data-v="' + v[0] + '" aria-pressed="' + (MT.rv === v[0]) + '">' + v[1] + '</button>').join('');
+    const RT = sortN(grp(fech, i => (MT.rv === 'reg' ? regDe(ORD[F.cd[i]]) : ORD[F.cd[i]]) + '→' + E.ufs[F.uf[i]])), mx = RT.length ? RT[0].ix.length : 1;
+    $('#m-rt').innerHTML = !RT.length ? '<div class="m-empty sm"><span>As rotas aparecem quando houver entregas com motivo.</span></div>' :
+      RT.slice(0, 6).map(r => { const [o, uf] = r.k.split('→'), m0 = motPrin(r.ix)[0];
+        return '<div class="rt"' + tip(o + ' → ' + (UFN[uf] || uf), motPrin(r.ix).slice(0, 4).map(g => esc(g.k) + ': ' + g.ix.length).join('<br>'), 'Transportadora principal: ' + limpaT(E.transp[sortN(grp(r.ix, i => F.tr[i]))[0].k])) + '>' +
+          '<span class="rt-o">' + (MT.rv === 'cd' ? flag(o, 20, 14) : '') + '<b>' + esc(MT.rv === 'cd' ? o : o.replace('Centro-Norte', 'C-Norte').replace('Sul/Sudeste', 'S/SE')) + '</b><i>→</i><b>' + uf + '</b></span>' +
+          '<span class="rt-bar"><i style="width:' + (r.ix.length / mx * 100).toFixed(1) + '%;background:' + COR(m0.k) + '"></i></span><span class="rt-n"><b>' + fmt(r.ix.length, 0) + '</b> ' + esc(m0.k) + '</span></div>'; }).join('');
+    $('#m-src').textContent = 'Só notas já entregues (prazo fechado), pelo último motivo de cada nota · mês = faturamento · posição de ' + E.ref + '.' + (MT.erro ? ' Erro ao ler os registros: ' + MT.erro : '');
+    renderDet(base, fech, abertas, todos);
+    renderMapaM(fech, perL);
     return { com: com, fech: fech, G: G };
   }
+
+  /* ---------- detalhe (rolando): árvore como a tela 04 ---------- */
+  function renderDet(base, fech, abertas, todos){
+    const DV = [['reg', 'Regional → CD → transportadora'], ['tr', 'Transportadora → CD → UF'], ['uf', 'UF de destino → cidade'], ['nf', 'Notas e situação']];
+    $('#m-dv').innerHTML = DV.map(v => '<button type="button" data-dv="' + v[0] + '" aria-pressed="' + (MT.dv === v[0]) + '">' + v[1] + '</button>').join('');
+    $('#m-dt').hidden = MT.dv === 'nf'; $('#m-n').hidden = MT.dv !== 'nf';
+    if (MT.dv === 'nf'){ notasMot(todos); return; }
+    const ab = new Set(abertas), tot = fech.length || 1;
+    const lv = (ix, abIx) => { abIx = abIx == null ? null : abIx; const t = st(ix), mg = motPrin(ix);
+      return '<td>' + fmt(ix.length, 0) + '</td><td' + (t.foE ? ' class="bad7"' : '') + '>' + fmt(t.foE, 0) + '</td><td>' + (t.foE ? t.at + ' d' : '<span class="mu">—</span>') + '</td><td>' + (t.ent ? t.lt + ' d' : '<span class="mu">—</span>') + '</td>' +
+        '<td class="tl">' + (mg[0] ? chipM(mg[0], ix.length) : '<span class="mu">—</span>') + '</td><td>' + (abIx ? fmt(abIx, 0) : '<span class="mu">0</span>') + '</td>' +
+        '<td class="rp" style="--w:' + Math.min(100, ix.length / tot * 100).toFixed(2) + '%">' + fmt(ix.length / tot * 100, 1) + '%</td>'; };
+    const abDe = key => abertas.filter(key).length;
+    const nivel = (ix, chave, rotulo, pre, kids, pref) => sortN(grp(ix, chave)).map(g => ({ key: pref + g.k, ix: g.ix, label: rotulo(g.k), pre: pre ? pre(g.k) : '', kids: kids ? kids(g) : null, abK: g.k }));
+    let raiz;
+    if (MT.dv === 'reg') raiz = nivel(fech, i => regDe(ORD[F.cd[i]]), k => k, null, g => nivel(g.ix, i => ORD[F.cd[i]], k => 'CD ' + k, k => flag(k, 22, 15), g2 => nivel(g2.ix, i => F.tr[i], k => limpaT(E.transp[k]), null, null, 't' + g2.k), 'c'), 'r');
+    else if (MT.dv === 'tr') raiz = nivel(fech, i => F.tr[i], k => limpaT(E.transp[k]), null, g => nivel(g.ix, i => ORD[F.cd[i]], k => 'CD ' + k, k => flag(k, 22, 15), g2 => nivel(g2.ix, i => E.ufs[F.uf[i]], k => UFN[k] || k, k => '<span class="ufc">' + k + '</span>', null, 'u' + g.k + g2.k), 't' + g.k), 't');
+    else raiz = nivel(fech, i => E.ufs[F.uf[i]], k => UFN[k] || k, k => '<span class="ufc">' + k + '</span>', g => nivel(g.ix, i => F.ci[i], k => cidN(k, false), null, null, 'c'), 'u');
+    const h = ['<table class="ex mdt"><colgroup><col style="width:30%"><col style="width:8%"><col style="width:8%"><col style="width:9%"><col style="width:8%"><col style="width:22%"><col style="width:7%"><col style="width:8%"></colgroup><thead><tr><th>' + DV.find(v => v[0] === MT.dv)[1] + '</th><th>Entregas</th><th>Com atraso</th><th>Atraso médio</th><th>Leadtime</th><th class="tl">Motivo principal</th><th>Em trânsito</th><th>Repr.</th></tr></thead><tbody>'];
+    const walk = (nd, d) => { const op = nd.kids && openMD.has(nd.key);
+      const abIx = abertas.filter(i => nd.ix.length && (MT.dv === 'reg' ? (d === 0 ? regDe(ORD[F.cd[i]]) === nd.abK : d === 1 ? ORD[F.cd[i]] === nd.abK : F.tr[i] === nd.abK) : MT.dv === 'tr' ? (d === 0 ? F.tr[i] === nd.abK : d === 1 ? ORD[F.cd[i]] === nd.abK : E.ufs[F.uf[i]] === nd.abK) : (d === 0 ? E.ufs[F.uf[i]] === nd.abK : F.ci[i] === nd.abK))).length;
+      h.push('<tr class="lv' + d + (op ? ' is-open' : '') + '"><th scope="row"><span class="ex-c" style="--lv:' + d + '">' + (nd.kids ? '<button type="button" class="xb" data-key="' + esc(nd.key) + '" aria-expanded="' + op + '">' + (op ? '−' : '+') + '</button>' : '<i class="xb0"></i>') + nd.pre + '<span class="nm">' + esc(nd.label) + '</span></span></th>' + lv(nd.ix, d === 0 ? abIx : null) + '</tr>');
+      if (op) nd.kids.forEach(k => walk(k, d + 1)); };
+    raiz.forEach(n => walk(n, 0));
+    const T = st(fech), m0 = motPrin(fech)[0];
+    h.push('</tbody><tfoot><tr><th>Total' + filL() + '</th><td>' + fmt(fech.length, 0) + '</td><td>' + fmt(T.foE, 0) + '</td><td>' + (T.foE ? T.at + ' d' : '—') + '</td><td>' + (T.ent ? T.lt + ' d' : '—') + '</td><td class="tl">' + (m0 ? chipM(m0, fech.length) : '—') + '</td><td>' + fmt(abertas.length, 0) + '</td><td>100,0%</td></tr></tfoot></table>');
+    $('#m-dt').innerHTML = fech.length ? h.join('') : '<div class="m-empty sm"><span>O detalhe aparece quando houver entregas com motivo.</span></div>';
+  }
+  $('#m-dt').addEventListener('click', e => { const b = e.target.closest('.xb'); if (!b) return; const k = b.getAttribute('data-key'); if (openMD.has(k)) openMD.delete(k); else openMD.add(k); renderMot(); });
+
+  /* ---------- mapa (rolando): UF de destino pela cor do motivo principal; zoom por região do IBGE ---------- */
+  const REGB = { BR: ['Brasil', null], N: ['Norte', ['AC', 'AM', 'AP', 'PA', 'RO', 'RR', 'TO']], NE: ['Nordeste', ['AL', 'BA', 'CE', 'MA', 'PB', 'PE', 'PI', 'RN', 'SE']], CO: ['Centro-Oeste', ['DF', 'GO', 'MT', 'MS']], SE: ['Sudeste', ['ES', 'MG', 'RJ', 'SP']], S: ['Sul', ['PR', 'RS', 'SC']] };
+  (function montaMapaM(){
+    const P = BRMAP.p;
+    let s = '<svg viewBox="-6 -6 676 652" role="img" aria-label="Mapa dos motivos por estado de destino"><defs><pattern id="hchm" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#eef2f7"/><line x1="0" y1="0" x2="0" y2="7" stroke="#c9d5e2" stroke-width="2.4"/></pattern></defs><g>';
+    Object.keys(P).forEach(uf => { s += '<path class="uf" data-uf="' + uf + '" d="' + P[uf] + '"/>'; });
+    s += '</g><g class="lbl">';
+    Object.keys(CALL).forEach(uf => { const c = CALL[uf]; s += '<line x1="' + c[0][0] + '" y1="' + c[0][1] + '" x2="' + (c[1][0] - 12) + '" y2="' + c[1][1] + '"/><text class="out" data-l="' + uf + '" x="' + c[1][0] + '" y="' + c[1][1] + '">' + uf + '</text>'; });
+    Object.keys(LBL).forEach(uf => { s += '<text data-l="' + uf + '" x="' + LBL[uf][0] + '" y="' + LBL[uf][1] + '">' + uf + '</text>'; });
+    s += '</g><g class="cds">';
+    ORD.forEach(f => { const c = CDXY[f], xy = geoXY(c[0], c[1]); s += '<g class="cdp"' + tip('CD ' + f + ' · ' + c[2], 'Centro de distribuição Fotus') + '><circle cx="' + xy[0].toFixed(1) + '" cy="' + xy[1].toFixed(1) + '" r="8" class="halo"/><circle cx="' + xy[0].toFixed(1) + '" cy="' + xy[1].toFixed(1) + '" r="4.5"/></g>'; });
+    $('#m-svg').innerHTML = s + '</g></svg>';
+  })();
+  function zoomMapa(){
+    const svg = $('#m-svg svg'), z = REGB[MT.mz]; if (!svg) return;
+    if (!z[1]) { svg.setAttribute('viewBox', '-6 -6 676 652'); svg.classList.remove('zoom'); return; }
+    let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+    z[1].forEach(uf => { const p = svg.querySelector('path[data-uf="' + uf + '"]'); if (!p) return; const b = p.getBBox(); x0 = Math.min(x0, b.x); y0 = Math.min(y0, b.y); x1 = Math.max(x1, b.x + b.width); y1 = Math.max(y1, b.y + b.height); });
+    if (x0 > x1) return;
+    const pad = Math.max(x1 - x0, y1 - y0) * 0.08; svg.setAttribute('viewBox', (x0 - pad) + ' ' + (y0 - pad) + ' ' + (x1 - x0 + 2 * pad) + ' ' + (y1 - y0 + 2 * pad));
+    svg.classList.add('zoom'); svg.style.setProperty('--zs', Math.max(1, 676 / (x1 - x0 + 2 * pad)).toFixed(2));
+  }
+  function renderMapaM(fech, perL){
+    $('#m-mz').innerHTML = Object.keys(REGB).map(k => '<button type="button" data-mz="' + k + '" aria-pressed="' + (MT.mz === k) + '">' + REGB[k][0] + '</button>').join('');
+    $('#m-mm').innerHTML = [['mot', 'Motivo principal'], ['n', 'Entregas com motivo']].map(v => '<button type="button" data-mmv="' + v[0] + '" aria-pressed="' + (MT.mm === v[0]) + '">' + v[1] + '</button>').join('');
+    const U = {}; grp(fech, i => E.ufs[F.uf[i]]).forEach(g => { U[g.k] = g.ix; });
+    const regUF = z => z[1] || Object.keys(U);
+    const mx = Math.max(1, ...Object.values(U).map(x => x.length)), SEQ = ['#e3edf8', '#9ec2ea', '#3d7fcb', '#1e4a8c'];
+    const zset = REGB[MT.mz][1];
+    $$('#m-svg path.uf').forEach(p => { const uf = p.getAttribute('data-uf'), ix = U[uf];
+      p.classList.toggle('dim', !!zset && zset.indexOf(uf) < 0); p.classList.toggle('sel', MT.muf === uf);
+      if (!ix){ p.style.fill = 'url(#hchm)'; p.setAttribute('data-tip', '<b>' + (UFN[uf] || uf) + '</b><span>Sem entregas com motivo · ' + perL + '</span>'); return; }
+      const mg = motPrin(ix), t = st(ix);
+      p.style.fill = MT.mm === 'mot' ? COR(mg[0].k) : SEQ[Math.min(3, Math.floor(ix.length / mx * 3.999))];
+      p.setAttribute('data-tip', '<b>' + (UFN[uf] || uf) + ' · ' + fmt(ix.length, 0) + ' entregas com motivo</b><span>' + mg.slice(0, 3).map(g => esc(g.k) + ': ' + g.ix.length + ' (' + pr1(g.ix.length / ix.length * 100) + ')').join('<br>') + '</span><em>atraso médio ' + (t.foE ? dias(t.at) : '—') + ' · clique para detalhar</em>');
+    });
+    $$('#m-svg text[data-l]').forEach(t => { const ix = U[t.getAttribute('data-l')]; t.classList.toggle('lt', !!ix && !t.classList.contains('out') && (MT.mm === 'mot' ? ['#1e4a8c', '#3d7fcb', '#e8862a', '#5c6f86', '#b5651d'].indexOf(COR(motPrin(ix)[0].k)) >= 0 : ix.length / mx > .5)); });
+    zoomMapa();
+    // painel lateral: região/estado escolhido
+    const sel = MT.muf && U[MT.muf] ? MT.muf : null, alvo = sel ? U[sel] : [].concat.apply([], regUF(REGB[MT.mz]).map(u => U[u] || []));
+    const mg = motPrin(alvo), t = st(alvo), tr = sortN(grp(alvo, i => F.tr[i])), cds = sortN(grp(alvo, i => ORD[F.cd[i]]));
+    const ttl = sel ? (UFN[sel] || sel) : REGB[MT.mz][0];
+    $('#m-ms').innerHTML = '<div class="mm-h"><b>' + esc(ttl) + '</b>' + (sel ? '<button type="button" class="ufchip" id="m-clr">' + sel + ' <b>×</b></button>' : '') + '<span>' + fmt(alvo.length, 0) + ' entregas com motivo · ' + perL + '</span></div>' +
+      (!alvo.length ? '<p class="mm-0">Sem entregas com motivo aqui.</p>' :
+        '<div class="mm-k"><div><small>Atraso médio</small><b>' + (t.foE ? dias(t.at) : '—') + '</b></div><div><small>Leadtime</small><b>' + (t.ent ? dias(t.lt) : '—') + '</b></div></div>' +
+        '<h4>Principais motivos</h4>' + mg.slice(0, 4).map(g => '<div class="mm-r"><i style="background:' + COR(g.k) + '"></i><span>' + esc(g.k) + '</span><b>' + pr1(g.ix.length / alvo.length * 100) + '</b><span class="mm-b"><i style="width:' + (g.ix.length / mg[0].ix.length * 100).toFixed(1) + '%;background:' + COR(g.k) + '"></i></span></div>').join('') +
+        '<h4>Transportadoras</h4>' + tr.slice(0, 3).map(x => '<div class="mm-t"><span>' + esc(limpaT(E.transp[x.k])) + '</span><b>' + fmt(x.ix.length, 0) + '</b></div>').join('') +
+        '<h4>Origem</h4><div class="mm-o">' + cds.slice(0, 5).map(x => '<span>' + flag(x.k, 18, 12) + x.k + ' <b>' + x.ix.length + '</b></span>').join('') + '</div>') +
+      '<div class="mm-lg">' + (MT.mm === 'mot' ? motPrin(fech).slice(0, 6).map(g => '<span><i style="background:' + COR(g.k) + '"></i>' + esc(g.k) + '</span>').join('') : '<span class="seq">' + SEQ.map(c => '<i style="background:' + c + '"></i>').join('') + ' menos → mais entregas com motivo</span>') + '<span><i class="hc"></i>sem entregas com motivo</span></div>';
+  }
+  $('#m-mz').addEventListener('click', e => { const b = e.target.closest('button[data-mz]'); if (!b) return; MT.mz = b.getAttribute('data-mz'); MT.muf = null; renderMot(); });
+  $('#m-mm').addEventListener('click', e => { const b = e.target.closest('button[data-mmv]'); if (!b) return; MT.mm = b.getAttribute('data-mmv'); renderMot(); });
+  $('#m-svg').addEventListener('click', e => { const p = e.target.closest('path.uf'); if (!p) return; hideTip(); const uf = p.getAttribute('data-uf');
+    MT.muf = MT.muf === uf ? null : uf;
+    if (MT.muf && REGB[MT.mz][1] && REGB[MT.mz][1].indexOf(uf) < 0) MT.mz = Object.keys(REGB).find(k => REGB[k][1] && REGB[k][1].indexOf(uf) >= 0) || 'BR';
+    renderMot(); });
+  $('#m-ms').addEventListener('click', e => { if (e.target.closest('#m-clr')) { MT.muf = null; renderMot(); } });
+  $('#m-dv').addEventListener('click', e => { const b = e.target.closest('button[data-dv]'); if (!b) return; MT.dv = b.getAttribute('data-dv'); renderMot(); });
+
   // tabela de acompanhamento: toda nota com motivo (inclusive em trânsito) e como ela está hoje
   const SITC = ['s0', 's1', 's2', 's3'];
   function notasMot(todos){
@@ -2909,6 +3042,7 @@ function BOOT(ENT){
     if (e.key === 'Escape'){ hideTip(); if (ST.uf){ ST.uf = null; renderAll(); } }
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.target.closest && e.target.closest('.exw') && /^(ArrowUp|ArrowDown|PageUp|PageDown|Home|End| |Spacebar)$/.test(e.key)) return;
+    if (pages[cur] && pages[cur].id === 'p6' && !FLOW.matches && /^(ArrowUp|ArrowDown|PageUp|PageDown| |Spacebar|Home|End)$/.test(e.key)) return;   // tela 05 rola
     if (e.key === 'g' || e.key === 'G' || e.key === '?'){ e.preventDefault(); openGl(); return; }
     if ((e.key === ' ' || e.key === 'Enter') && e.target.closest && e.target.closest('button')) return;
     if (/^[1-9]$/.test(e.key) && +e.key <= pages.length){ e.preventDefault(); go(+e.key - 1); return; }
