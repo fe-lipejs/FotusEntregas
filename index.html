@@ -2,7 +2,15 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#1e4a8c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Prazo Fotus">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <meta name="description" content="Fotus: prazo de entrega por CD — SLA (entregue no prazo) e leadtime dos meses do Tracking, atualizado todo dia pelo Tracking do TMS, com motivos de atraso, por estado, município e transportadora, em dias corridos ou úteis.">
 <meta name="author" content="Fotus Distribuidora Solar · Grupo Litoral">
 <meta name="theme-color" content="#ffffff">
@@ -1417,7 +1425,133 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:22px;padding:0 
 #m-h em{color:#c4621a}
 .page .kpi .kp-l svg{color:#f5b639}
 .gl__p > .gl__x{z-index:30 !important}
-.stage{width:var(--sw,1600px);height:var(--sh,900px)}
+@media screen and (min-width:1200px), screen and (min-width:900px) and (orientation:landscape){.stage{width:var(--sw,1600px);height:var(--sh,900px)}}
+/* ============================================================
+   CELULAR (Android e iPhone) — telas empilhadas, leitura com o polegar
+   ============================================================ */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media screen and (max-width:899px), screen and (orientation:portrait) and (max-width:1199px){
+  body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+  /* barra de controles: rodapé fixo de ponta a ponta */
+  .ctrl{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));justify-content:center;flex-wrap:nowrap}
+  .ctrl #fs{display:none}
+  .page > .foot{position:static !important;right:auto !important;left:auto !important;display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:20px}
+  .tabs{top:calc(8px + env(safe-area-inset-top,0px))}
+  /* tabelas largas: rolam de lado, 1ª coluna fixa */
+  #d-t,#m-dt,#m-n,.exw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  #d-t .ex{min-width:760px}
+  #d-t .ex tr > :first-child{position:sticky;left:0;z-index:2;background:#fff;box-shadow:6px 0 8px -6px rgba(15,40,80,.18)}
+  #d-t .ex thead tr > :first-child{background:inherit}
+  /* abas de filtro: rolam de lado em vez de quebrar */
+  #p6 .mseg,#p6 .m-mc,.mseg{max-width:100%;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .mseg::-webkit-scrollbar{display:none}
+  .mseg > button{flex:none;white-space:nowrap}
+  #p6 .h2x,#p6 h3{white-space:normal}
+  /* tooltips de passar o mouse: no toque, só atrapalham */
+  .tip,.gl__tip{display:none !important}
+}
+
+@media screen and (max-width:679px){
+  .page{padding:18px 14px 26px !important}
+  .brand{transform:scale(.8);transform-origin:left top;margin-bottom:-8px}
+  .page .h1x,.page .h2x,#p1 #r-h{font-size:clamp(26px,7.6vw,32px) !important;line-height:1.12 !important;letter-spacing:-.02em}
+  .eyebrow{font-size:10.5px !important;letter-spacing:.14em !important}
+
+  /* faixa azul de números: 2 por linha */
+  .page .kpi,#p1 .kpi,.kpi--q{grid-template-columns:1fr 1fr !important}
+  .page .kpi .kp{padding:14px 14px 13px !important;min-width:0}
+  .page .kpi .kp::before{display:none !important}
+  .page .kpi .kp:nth-child(even){border-left:1px solid rgba(255,255,255,.16)}
+  .page .kpi .kp:nth-child(n+3){border-top:1px solid rgba(255,255,255,.16)}
+  .page .kp-l{white-space:normal !important;font-size:10.5px !important;letter-spacing:.1em !important;line-height:1.35}
+  .page .kp-v{font-size:30px !important}
+  .page .kp-r{flex-wrap:wrap;gap:6px}
+  .page .kp-s,.page .kp-t{font-size:12px !important;line-height:1.4}
+  .page .kp-t{display:flex;flex-wrap:wrap;gap:4px}
+  #m-k .kp--txt{grid-column:1 / -1;order:3;border-left:0 !important;border-top:1px solid rgba(255,255,255,.16)}
+  #m-k .kp--txt .kp-v{font-size:22px !important;white-space:normal}
+  #m-k .kp:nth-child(3){border-left:1px solid rgba(255,255,255,.16);border-top:0}
+
+  /* tela 01: ranking dos CDs com barra visível */
+  .cdh,.cdr{grid-template-columns:56px minmax(0,1fr) 54px 64px 30px !important;column-gap:6px !important}
+  .cdr{padding-left:8px !important;padding-right:8px !important}
+  .cdr-n{font-size:15px !important;gap:6px}
+  .cdr-n img{width:22px;height:auto}
+  .cdr-v{font-size:15px !important}
+  .cdr-d{font-size:10.5px !important;padding:2px 5px !important;white-space:nowrap}
+  .cdr-l{font-size:13px !important}
+  .cdh{font-size:9.5px !important;letter-spacing:.06em}
+  .cdh *{white-space:nowrap}
+
+  /* tela 02: cada CD vira um cartão — no prazo, leadtime e P90 do mês */
+  #q-t .q2-g,#q-t .q2-c{display:none !important}
+  #q-t .q2-r:not(.q2-c){display:grid !important;grid-template-columns:1fr 1fr .8fr !important;grid-auto-rows:auto;height:auto !important;min-height:0 !important;row-gap:2px !important;column-gap:10px !important;padding:12px 14px !important;align-items:center}
+  #q-t .q2-r > .cd{grid-column:1 / -1;grid-row:1;margin-bottom:6px}
+  #q-t .q2-r > .v0,#q-t .q2-r > .dbr,#q-t .q2-r > .sep,#q-t .q2-r > .tn{display:none !important}
+  #q-t .q2-r > .v1:not(.sep ~ .v1){grid-column:1;grid-row:2}
+  #q-t .q2-r > .v1:not(.sep ~ .v1) + span{grid-column:1;grid-row:3}
+  #q-t .q2-r > .sep ~ .v1{grid-column:2;grid-row:2}
+  #q-t .q2-r > .sep ~ .v1 + span{grid-column:2;grid-row:3}
+  #q-t .q2-r > .v0:last-child{display:block !important;grid-column:3;grid-row:2}
+  #q-t .q2-r > .v1,#q-t .q2-r > .v0:last-child{text-align:left !important;font-size:20px !important;line-height:1.15}
+  #q-t .q2-r > .v1::before,#q-t .q2-r > .v0:last-child::before{display:block;font-size:9.5px;font-weight:760;letter-spacing:.1em;text-transform:uppercase;opacity:.62;margin-bottom:2px}
+  #q-t .q2-r > .v1:not(.sep ~ .v1)::before{content:"No prazo"}
+  #q-t .q2-r > .sep ~ .v1::before{content:"Leadtime"}
+  #q-t .q2-r > .v0:last-child::before{content:"P90"}
+  #q-t .q2-r > span:not([class]){justify-self:start;text-align:left}
+
+  /* tela 03: estados sem cortar a última coluna */
+  .uf-r{grid-template-columns:minmax(0,1fr) 46px 58px 44px !important;column-gap:6px !important}
+  .uf-r > :nth-child(3){display:none !important}
+
+  /* controles do rodapé mais compactos */
+  .ctrl{gap:6px !important;padding:6px !important}
+  .ctrl .bsb{padding:0 10px !important;font-size:12px !important;white-space:nowrap}
+  .ctrl .dtg button{padding:0 9px !important;font-size:12px !important}
+
+  /* tela 05 */
+  #p6 .m-bar{gap:8px}
+  #p6 .m-xls,#p6 .m-reg{flex:1 1 auto;justify-content:center}
+  .m-dp{height:60vh}
+  #m-svg{min-height:280px}
+
+  /* tela 01: mapa em largura total, painel lateral embaixo */
+  #p1 .r1-map{grid-template-columns:minmax(0,1fr) !important;height:auto !important}
+  #p1 .r1-map .msvg{height:auto !important}
+  #p1 .r1-map .msvg svg{width:100% !important;height:auto !important;max-height:none !important}
+  #p1 .r1-map .mside{width:auto !important}
+  #d-t .ex{min-width:900px}
+
+  /* janelas (atualizar base · registrar motivos) em tela cheia, rolando */
+  .gl.dlg{padding:0 !important;place-items:stretch !important}
+  .gl.dlg > .gl__p.panel{width:100% !important;max-width:100% !important;height:100% !important;max-height:none !important;border-radius:0 !important;margin:0 !important;overflow-y:auto !important;-webkit-overflow-scrolling:touch;padding:calc(18px + env(safe-area-inset-top,0px)) 16px calc(24px + env(safe-area-inset-bottom,0px)) !important;display:block !important}
+  .gl.dlg > .gl__p > .gl__x{position:fixed !important;top:calc(10px + env(safe-area-inset-top,0px)) !important;right:10px !important}
+  .gl.dlg .phead{padding-right:44px}
+  .gl.dlg input,.gl.dlg select,.gl.dlg textarea{font-size:16px !important}
+  .rg-g,.bs-g{height:auto !important;max-height:none !important;display:block !important}
+  .rg-main,.rg-g > div:first-child{height:auto !important;min-height:0 !important;display:block !important}
+  .rg-fl{flex-wrap:wrap !important;gap:8px !important} .rg-fl > select,.rg-fl > input[type=search]{flex:1 1 100% !important;width:100% !important;max-width:none !important}
+  .rg-tw{height:auto !important;max-height:none !important;overflow:visible !important;flex:none !important}
+  /* registrar motivos: cada nota vira um cartão */
+  .rg-t{min-width:0 !important;width:100% !important;display:block !important}
+  .rg-t colgroup,.rg-t thead{display:none !important}
+  .rg-t tbody{display:grid !important;gap:10px}
+  .rg-t tr{display:grid !important;grid-template-columns:1fr 1fr;gap:8px 12px;padding:12px !important;border:1px solid var(--line,#dde5ef);border-radius:14px;background:#fff}
+  .rg-t td{display:block !important;padding:0 !important;border:0 !important;width:auto !important;min-width:0}
+  .rg-t tr > td:nth-child(2),.rg-t tr > td:nth-child(6),.rg-t tr > td:nth-child(7),.rg-t tr > td:nth-child(8),.rg-t td[colspan]{grid-column:1 / -1}
+  .rg-t .rg-sel,.rg-t .rg-obs{width:100% !important;height:44px}
+  .rg-t .rg-sv{width:100%;height:44px}
+  .rg-side{margin-top:18px}
+}
+@media screen and (max-width:379px){
+  .tabs{max-width:calc(100% - 16px) !important}
+  .tab .tab__l{display:none}
+  .ctrl #gls{display:none}
+  .ctrl .bsb{padding:0 8px !important;font-size:11px !important}
+  .ctrl .dtg button{padding:0 7px !important;font-size:11px !important}
+  .page .kp-v{font-size:26px !important}
+}
+
 </style>
 </head>
 <body>
