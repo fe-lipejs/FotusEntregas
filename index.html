@@ -1290,6 +1290,14 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:22px;padding:0 
 .mm-c:hover{background:#f4f8fd}
 .mm-c i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
 .mm-lg i.cdk{border-radius:2px;background:#0b2f52}
+
+.rg-ml li{grid-template-columns:minmax(0,1fr) auto auto auto}
+.rg-ml li .rg-mnm{cursor:text}
+.rg-ml li button.rg-ed{font-size:12px}
+.rg-ml li.ed{grid-template-columns:minmax(0,1fr) auto auto}
+.rg-ml li .rg-mi{min-width:0;height:28px;padding:0 8px;border:1.5px solid var(--blue,#336bb8);border-radius:8px;font:inherit;font-size:12.5px;color:var(--navy-800);outline:none;background:#fff}
+.rg-ml li button.rg-ok{color:#fff;background:var(--blue,#336bb8);border-color:var(--blue,#336bb8)}
+.rg-ml li button.rg-ok:hover{color:#fff;background:#1e4a8c}
 /* ============================================================
    01 · RESUMO — leitura de "outdoor": uma mensagem, 4 números, ranking dos CDs e o mapa
    Paleta Fotus (Webinar): azul #336bb8 · azul escuro #1e4a8c · amarelo #f5b639 · branco
@@ -1616,7 +1624,7 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:22px;padding:0 
         <h4 class="dsec">Planilha</h4>
         <button type="button" class="bs-btn sec" id="rg-exp">Exportar registros (Excel)</button>
         <label class="bs-btn sec">Importar registros (Excel)<input type="file" id="rg-imp" accept=".xlsx,.xls,.csv" hidden></label>
-        <p class="bs-hint">Exclusão: motivo sem uso sai da lista; motivo já usado é desativado e o histórico continua nos indicadores. Importação: colunas CD, NF, Motivo e, se quiser, Observação.</p>
+        <p class="bs-hint">Renomear: clique em ✎ (ou duplo clique no nome); o novo nome vale também para os registros já feitos. Exclusão: motivo sem uso sai da lista; motivo já usado é desativado e o histórico continua nos indicadores. Importação: colunas CD, NF, Motivo e, se quiser, Observação.</p>
       </aside>
     </div>
     <p class="rg-msg" id="rg-msg" role="status"></p>
@@ -2862,8 +2870,8 @@ const MUNC = {"GO":"abadia de goias|-16.757|-49.441;abadiania|-16.197|-48.706;ac
     // cadastro de motivos
     const at = MT.motivos.filter(m => m.ativo !== false).sort((a, b) => (MT.uso.get(b.id) || 0) - (MT.uso.get(a.id) || 0) || a.nome.localeCompare(b.nome, 'pt-BR'));
     const de = MT.motivos.filter(m => m.ativo === false);
-    $('#rg-ml').innerHTML = at.map(m => '<li><span>' + esc(m.nome) + '</span><b>' + fmt(MT.uso.get(m.id) || 0, 0) + '</b><button type="button" data-xm="' + m.id + '" aria-label="Excluir ' + esc(m.nome) + '" title="Excluir motivo">×</button></li>').join('') +
-      (de.length ? '<li class="rg-dh">Desativados (já usados em registros)</li>' + de.map(m => '<li class="off"><span>' + esc(m.nome) + '</span><b>' + fmt(MT.uso.get(m.id) || 0, 0) + '</b><button type="button" data-rm="' + m.id + '" title="Reativar motivo">↺</button></li>').join('') : '');
+    $('#rg-ml').innerHTML = at.map(m => '<li data-id="' + m.id + '"><span class="rg-mnm" title="Duplo clique para renomear">' + esc(m.nome) + '</span><b>' + fmt(MT.uso.get(m.id) || 0, 0) + '</b><button type="button" class="rg-ed" data-ed="' + m.id + '" aria-label="Renomear ' + esc(m.nome) + '" title="Renomear motivo">✎</button><button type="button" data-xm="' + m.id + '" aria-label="Excluir ' + esc(m.nome) + '" title="Excluir motivo">×</button></li>').join('') +
+      (de.length ? '<li class="rg-dh">Desativados (já usados em registros)</li>' + de.map(m => '<li class="off" data-id="' + m.id + '"><span class="rg-mnm" title="Duplo clique para renomear">' + esc(m.nome) + '</span><b>' + fmt(MT.uso.get(m.id) || 0, 0) + '</b><button type="button" class="rg-ed" data-ed="' + m.id + '" aria-label="Renomear ' + esc(m.nome) + '" title="Renomear motivo">✎</button><button type="button" data-rm="' + m.id + '" title="Reativar motivo">↺</button></li>').join('') : '');
     $('#rg-msg').textContent = RG.msg; $('#rg-msg').className = 'rg-msg' + (RG.er ? ' er' : '');
   }
   function aviso(t, er){ RG.msg = t; RG.er = !!er; $('#rg-msg').textContent = t; $('#rg-msg').className = 'rg-msg' + (er ? ' er' : ''); }
@@ -2910,10 +2918,44 @@ const MUNC = {"GO":"abadia de goias|-16.757|-49.441;abadiania|-16.197|-48.706;ac
       } catch (x){ aviso('Não excluiu: ' + x.message, true); }
       return;
     }
+    const ed = e.target.closest('[data-ed]');
+    if (ed){ editarMot(ed.closest('li')); return; }
+    const okm = e.target.closest('[data-okm]');
+    if (okm){ renomear(okm.closest('li')); return; }
+    if (e.target.closest('[data-cxm]')){ rgRender(); return; }
     const rm = e.target.closest('[data-rm]');
     if (rm){ try { await FST.setMotivo(+rm.getAttribute('data-rm'), { ativo: true }); await mtLoad(); } catch (x){ aviso(x.message, true); } }
   });
-  rg.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.classList.contains('rg-obs')){ e.preventDefault(); salvarLinha(e.target.closest('tr')); } });
+  // renomear motivo: o nome novo vale para todos os registros (os indicadores leem o motivo pelo id)
+  function editarMot(li){
+    if (!li || li.classList.contains('ed')) return;
+    const m = MT.byId.get(+li.getAttribute('data-id')); if (!m) return;
+    li.classList.add('ed');
+    li.innerHTML = '<input class="rg-mi" type="text" maxlength="80" aria-label="Novo nome do motivo"><button type="button" class="rg-ok" data-okm="1" title="Salvar nome">✓</button><button type="button" data-cxm="1" title="Cancelar">↩</button>';
+    const inp = li.querySelector('.rg-mi'); inp.value = m.nome; inp.focus(); inp.select();
+  }
+  async function renomear(li){
+    const id = +li.getAttribute('data-id'), m = MT.byId.get(id), inp = li.querySelector('.rg-mi'); if (!m || !inp) return;
+    const nome = inp.value.trim().replace(/\s+/g, ' ');
+    if (!nome){ aviso('O nome do motivo não pode ficar vazio.', true); inp.focus(); return; }
+    if (nome === m.nome){ rgRender(); return; }
+    const ja = MT.motivos.find(x => x.id !== id && x.nome.toLowerCase() === nome.toLowerCase());
+    if (ja){ aviso('Já existe o motivo "' + ja.nome + '"' + (ja.ativo === false ? ' (desativado)' : '') + '. Escolha outro nome.', true); inp.focus(); return; }
+    li.querySelectorAll('button').forEach(b => b.disabled = true);
+    try {
+      const antes = m.nome; await FST.setMotivo(id, { nome: nome });
+      const n = MT.uso.get(id) || 0;
+      aviso('"' + antes + '" agora é "' + nome + '"' + (n ? ' — vale também para os ' + fmt(n, 0) + ' registros já feitos.' : '.'));
+      await mtLoad();
+    } catch (x){ aviso('Não renomeou: ' + x.message, true); li.querySelectorAll('button').forEach(b => b.disabled = false); }
+  }
+  rg.addEventListener('dblclick', e => { const sp = e.target.closest('.rg-mnm'); if (sp) editarMot(sp.closest('li')); });
+  rg.addEventListener('keydown', e => {
+    if (e.target.classList && e.target.classList.contains('rg-mi')){
+      if (e.key === 'Enter'){ e.preventDefault(); renomear(e.target.closest('li')); }
+      else if (e.key === 'Escape'){ e.preventDefault(); e.stopPropagation(); rgRender(); }
+      return;
+    } if (e.key === 'Enter' && e.target.classList.contains('rg-obs')){ e.preventDefault(); salvarLinha(e.target.closest('tr')); } });
   $('#rg-cd').addEventListener('change', e => { RG.cd = e.target.value; RG.lim = 120; rgRender(); });
   $('#rg-tr').addEventListener('change', e => { RG.tr = e.target.value; RG.lim = 120; rgRender(); });
   $('#rg-sit').addEventListener('change', e => { RG.sit = e.target.value; RG.lim = 120; rgRender(); });
